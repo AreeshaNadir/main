@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>TAILWIND SETUP WITH CLI </title>
+   <link href="./output.css" rel="stylesheet">
+   <script src="https://unpkg.com/lucide@latest"></script>
+   <script>
+      document.addEventListener("DOMContentLoaded", () => {
+         lucide.createIcons();
+
+         // Dropdown toggle logic
+         document.querySelectorAll("[data-dropdown-toggle]").forEach(button => {
+            button.addEventListener("click", () => {
+               const target = document.getElementById(button.getAttribute("data-dropdown-toggle"));
+               target.classList.toggle("hidden");
+            });
+         });
+      });
+   </script>
+</head>
+
+<body class="flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-gray-100 border-r p-4 min-h-screen"> 
+    <h2 class="text-lg font-bold mb-6">Sidebar</h2>
+    <ul class="space-y-2 text-gray-700">
+
+      <li class="flex items-center gap-1 p-2 rounded hover:bg-gray-200 cursor-pointer text-base">
+        <img src="images/layout-dashboard.png" alt=""><i data-lucide="home" class="w-4 h-5"></i> Dashboard 
+      </li>
+
+      <!-- Live Wedding Dropdown -->
+      <li>
+        <button data-dropdown-toggle="liveWeddingMenu" class="flex items-center gap-1 p-2 w-full rounded hover:bg-gray-200 text-base">
+          <img src="images/tv-minimal.png" alt=""><i data-lucide="bar-chart-3" class="w-4 h-5"></i> Live Wedding
+        </button>
+        <ul id="liveWeddingMenu" class="ml-6 mt-1 space-y-1 hidden">
+          <li class="p-2 hover:bg-gray-200 rounded cursor-pointer">➤ Photos</li>
+          <li class="p-2 hover:bg-gray-200 rounded cursor-pointer">➤ Videos</li>
+          <li class="p-2 hover:bg-gray-200 rounded cursor-pointer">➤ Guests</li>
+        </ul>
+      </li>
+
+      <li class="flex items-center gap-1 p-2 rounded hover:bg-gray-200 cursor-pointer text-base">
+        <img src="images/circle-check.png" alt=""><i data-lucide="settings" class="w-4 h-5"></i> Advance Options 
+      </li>
+
+      <li class="flex items-center gap-1 p-2 rounded hover:bg-gray-200 cursor-pointer text-base">
+        <img src="images/calendar-days.png" alt=""><i data-lucide="users" class="w-4 h-5"></i> Calendars
+      </li>
+
+      <!-- Task Management Dropdown -->
+      <li>
+        <button data-dropdown-toggle="taskMenu" class="flex items-center gap-1 p-2 w-full rounded hover:bg-gray-200 text-base">
+          <img src="images/file-check.png" alt=""><i data-lucide="folder" class="w-4 h-5"></i> Task Management
+        </button>
+        <ul id="taskMenu" class="ml-6 mt-1 space-y-1 hidden">
+          <li class="p-2 hover:bg-gray-200 rounded cursor-pointer">➤ Pending</li>
+          <li class="p-2 hover:bg-gray-200 rounded cursor-pointer">➤ In Progress</li>
+          <li class="p-2 hover:bg-gray-200 rounded cursor-pointer">➤ Completed</li>
+        </ul>
+      </li>
+
+      <li class="flex items-center gap-1 p-2 rounded hover:bg-gray-200 cursor-pointer">
+        <img src="images/hand-heart.png" alt=""><i data-lucide="calendar" class="w-4 h-5"></i> Complete Weddings
+      </li>
+
+      <li class="flex items-center gap-1 p-2 rounded hover:bg-gray-200 cursor-pointer">
+        <img src="images/user.png" alt=""><i data-lucide="mail" class="w-4 h-5"></i> Vendor Management
+      </li>
+
+      <!-- User Management Dropdown -->
+      <li>
+        <button data-dropdown-toggle="userMenu" class="flex items-center gap-1 p-2 w-full rounded hover:bg-gray-200 text-base">
+          <img src="images/user-search.png" alt=""><i data-lucide="bell" class="w-4 h-5"></i> User Management
+        </button>
+        <ul id="userMenu" class="ml-6 mt-1 space-y-1 hidden">
+          <li class="p-2 hover:bg-gray-200 rounded cursor-pointer">➤ Add User</li>
+          <li class="p-2 hover:bg-gray-200 rounded cursor-pointer">➤ Manage Roles</li>
+          <li class="p-2 hover:bg-gray-200 rounded cursor-pointer">➤ Reports</li>
+        </ul>
+      </li>
+
+      <li class="flex items-center gap-1 p-2 rounded hover:bg-gray-200 cursor-pointer">
+        <img src="images/mail-check.png" alt=""><i data-lucide="help-circle" class="w-4 h-5"></i> Inbox
+      </li>
+
+      <li class="flex items-center gap-1 p-2 rounded hover:bg-gray-200 cursor-pointer">
+        <img src="images/circle-question-mark.png" alt=""><i data-lucide="log-out" class="w-4 h-5"></i> Help
+      </li>
+      
+    </ul>
+  </aside>
+
+  <!-- Main Content (Navbar + rest) -->
+  <div class="flex-1">
+
+    <!-- Navbar -->
+    <header class="w-full bg-white shadow">
+    
+      <!-- Row 1 -->
+      <div class="flex items-center justify-between px-4 md:px-8 py-3">
+        <!-- Left: Hamburger -->
+        <button class="text-2xl">☰</button>
+        
+        <!-- Right: Search + Bell + Profile -->
+        <div class="flex items-center gap-4">
+          <!-- Search -->
+          <div class="hidden md:flex items-center border rounded-full px-3 py-1">
+            <input type="text" placeholder="Search..." class="outline-none text-sm px-2">
+          </div>
+
+          <!-- Bell -->
+          <button class="relative">
+            🔔
+            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs px-1 rounded-full">3</span>
+          </button>
+
+          <!-- Profile -->
+          <img src="" alt="user" class="w-10 h-10 rounded-full">
+        </div>
+      </div>
+
+      <!-- Row 2: Navigation -->
+      <div class="flex items-center justify-center gap-6 px-4 py-2 text-sm text-gray-600">
+        <a href="#" class="font-semibold text-pink-500 border-b-2 border-pink-500 pb-1">SUMMARY SHEET</a>
+        <a href="#" class="hover:text-pink-500">EVENT FLOW</a>
+        <a href="#" class="hover:text-pink-500">MASTER BUDGET SHEET</a>
+        <a href="#" class="hover:text-pink-500">VENDOR SELECTION</a>
+        <a href="#" class="hover:text-pink-500">TASK MANAGEMENT</a>
+        <a href="#" class="hover:text-pink-500">CALL SUMMARY</a>
+        <a href="#" class="hover:text-pink-500">INSPIRATIONS</a>
+        <a href="#" class="hover:text-pink-500">CONTRACT MANAGEMENT</a>
+      </div>
+    </header>
+
+  </div>
+
+</body>
+</html>
