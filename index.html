@@ -1,219 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>TAILWIND SETUP WITH CLI</title>
-   <link href="./output.css" rel="stylesheet">
-   <script src="https://unpkg.com/lucide@latest"></script>
-</head> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Tailwind Dashboard</title>
+  <link href="./output.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="flex min-h-screen bg-gray-50">
 
-<body class="flex">
+  <!-- Sidebar -->
+  <aside class="bg-[#FD8799] text-white w-64 flex-shrink-0 hidden md:flex flex-col p-5 min-h-screen">
+    <img src="images/WedWise Logo_page-0004 1_layerstyle.png" class="mb-12 mx-auto">
+    <ul class="space-y-3 text-base font-medium">
 
+      <li class="flex items-center gap-3 p-2 rounded-full hover:bg-[#F0596F] cursor-pointer">
+        <img src="images/layout-dashboard (1).png" alt=""> Dashboard
+      </li>
 
-   <aside class="w-65 bg-[#FD8799] border-r p-5  min-h-screen border-[#FD8799]">
+      <!-- Dropdown -->
+      <li>
+        <button class="w-full flex items-center justify-between p-2 bg-white text-[#FD8799] font-medium rounded-full hover:bg-[#F0596F] dropdown-btn">
+          <span class="flex items-center gap-3"><img src="images/monitor (1).png" alt=""> Live Wedding</span>
+          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+        </button>
+        <ul class="ml-5 mt-2 hidden space-y-1 text-sm font-medium">
+          <li class="p-2 rounded hover:bg-[#F0596F] cursor-pointer">Wedding Overview</li>
+          <li class="p-2 rounded hover:bg-[#F0596F] cursor-pointer">Guest List</li>
+          <li class="p-2 rounded hover:bg-[#F0596F] cursor-pointer">Budget Planner</li>
+        </ul>
+      </li>
 
-      <img src="images/WedWise Logo_page-0004 1_layerstyle.png" class="text-lg font-bold mb-12 mx-7 my-5"></img>
+      <li class="flex items-center gap-3 p-2 rounded-full hover:bg-[#F0596F] cursor-pointer">
+        <img src="images/calendar-days (1).png" alt=""> Calendars
+      </li>
+    </ul>
+  </aside>
 
-      <ul class="space-y-3 ">
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col">
 
-         <li
-            class="flex items-center gap-5 p-2 hover:rounded-full  hover:bg-[#F0596F] cursor-pointer text-base text-white font-medium w-57 h-8 ">
-            <img class="text-pink-500" src="images/layout-dashboard (1).png" alt="">Dashboard
-         </li>
+    <!-- Mobile Navbar -->
+    <header class="w-full bg-white shadow flex md:hidden items-center justify-between px-4 py-3">
+      <button id="hamburger" class="text-2xl">☰</button>
+      <img src="https://i.pravatar.cc/40" alt="user" class="w-10 h-10 rounded-full">
+    </header>
 
-         <!-- Live Wedding (Dropdown) -->
-         <li>
-            <button
-               class=" w-57 h-8 flex items-center justify-between  p-2  text-[#FD8799]  hover:rounded-full cursor-pointer text-base dropdown-btn bg-white  rounded-full ">
-               <span class="flex items-center gap-5  text-[#FD8799] font-medium">
-                  <img src="images/monitor (1).png" alt="">Live Wedding
-               </span>
-               <i data-lucide="chevron-down" class="w-4 h-4"></i>
+    <!-- Desktop Navbar -->
+    <header class="w-full bg-white shadow hidden md:flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3">
+        <div class="text-2xl font-bold">Dashboard</div>
+
+        <div class="flex items-center gap-4">
+          <!-- Dropdown -->
+          <div class="relative inline-block">
+            <button onclick="document.getElementById('menu').classList.toggle('hidden')"
+                    class="flex items-center gap-2 rounded-full px-4 py-2 font-semibold hover:bg-[#FD8799]">
+              <span>Innaz communique</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
             </button>
-            <ul class="ml-10 mt-2 hidden space-y-1 text-sm dropdown-content  text-white font-medium  ">
-               <li class="p-2  rounded hover:rounded-full hover:bg-[#F0596F] cursor-pointer">Wedding Overview</li>
-               <li class="p-2  rounded hover:rounded-full hover:bg-[#F0596F] cursor-pointer">Guest List</li>
-               <li class="p-2  rounded hover:rounded-full hover:bg-[#F0596F] cursor-pointer">Budget Planner</li>
-            </ul>
-         </li>
-
-         <!-- Advance Options (Fixed line with gap-5) -->
-         <li
-            class="flex items-center justify-between p-2 hover:rounded-full  hover:bg-[#F0596F] cursor-pointer text-base w-57 h-8">
-            <span class="flex items-center gap-5  text-white font-medium">
-               <img src="images/circle-check (1).png" alt="">
-               <span>Advance Options</span>
-            </span>
-            <i data-lucide="toggle-left" class="w-6 h-6  text-white font-medium"></i>
-         </li>
-
-         <li
-            class="flex items-center gap-5 p-2 hover:rounded-full hover:bg-[#F0596F] cursor-pointer cursor-pointer text-base  text-white font-medium w-57 h-8">
-            <img src="images/calendar-days (1).png" alt="">Calendars
-         </li>
-
-         <!-- Task Management (Dropdown) -->
-         <li>
-            <button
-               class="flex items-center justify-between  p-2 hover:rounded-full hover:bg-[#F0596F] cursor-pointer cursor-pointer text-white dropdown-btn w-57 h-8">
-               <span class="flex items-center gap-5  text-white font-medium">
-                  <img src="images/file-check (1).png" alt="">Task Management
-               </span>
-               <i data-lucide="chevron-down" class="w-4 h-4"></i>
-            </button>
-            <ul class="ml-10 mt-1 hidden space-y-1 text-sm dropdown-content  text-white font-medium ">
-               <li class="p-2  rounded hover:rounded-full hover:bg-[#F0596F] cursor-pointer ">All Tasks</li>
-               <li class="p-2  rounded hover:rounded-full hover:bg-[#F0596F] cursor-pointer">Pending Tasks</li>
-               <li class="p-2  rounded hover:rounded-full hover:bg-[#F0596F] cursor-pointer">Completed Tasks</li>
-            </ul>
-         </li>
-
-         <li
-            class="flex items-center gap-5 p-2 hover:rounded-full hover:bg-[#F0596F] cursor-pointer cursor-pointer  text-white font-medium w-57 h-8">
-            <img src="images/hand-heart (1).png" alt="">Complete Weddings
-         </li>
-
-         <li
-            class="flex items-center gap-5 p-2 hover:rounded-full hover:bg-[#F0596F] cursor-pointer cursor-pointer  text-white font-medium w-57 h-8">
-            <img src="images/user (1).png" alt=""> Vendor Management
-         </li>
-
-         <!-- User Management (Dropdown) -->
-         <li>
-            <button
-               class="flex items-center justify-between  p-2 hover:rounded-full hover:bg-[#F0596F] cursor-pointer cursor-pointer text-white dropdown-btn w-57 h-8">
-               <span class="flex items-center gap-5  text-white font-medium">
-                  <img src="images/user-round-search.png" alt=""> User Management
-               </span>
-               <i data-lucide="chevron-down" class="w-4 h-4"></i>
-            </button>
-            <ul class="ml-10 mt-1 hidden space-y-1 text-sm dropdown-content  text-white font-medium ">
-               <li class="p-2 hover:rounded-full hover:bg-[#F0596F] cursor-pointer rounded">All Users</li>
-               <li class="p-2 hover:rounded-full hover:bg-[#F0596F] cursor-pointer rounded">Add New User</li>
-               <li class="p-2 hover:rounded-full hover:bg-[#F0596F] cursor-pointer rounded">Roles & Permissions</li>
-            </ul>
-         </li>
-
-         <li
-            class="flex items-center gap-5 p-2 hover:rounded-full  hover:bg-[#F0596F] cursor-pointer cursor-pointer  text-white font-medium w-57 h-8">
-            <img src="images/mail.png" alt="">Inbox
-         </li>
-
-         <li
-            class="flex items-center gap-5 p-2  hover:rounded-full  hover:bg-[#F0596F] cursor-pointer  text-white font-medium w-57 h-8">
-            <img src="images/circle-question-mark (1).png" alt=""> Help
-         </li>
-      </ul>
-   </aside>
-
-
-   <!-- Main Content (Navbar + rest) -->
-   <div class="flex-1">
-      <!-- Navbar -->
-      <header class="w-full bg-white shadow">
-         <!-- Row 1 -->
-         <div class="flex items-center justify-between px-4 md:px-8 py-3">
-            <!-- Left: Hamburger -->
-            <button class="text-2xl">☰</button>
-
-            <!-- Right: Search + Bell + Profile -->
-            <div class="flex items-center gap-4">
-               <!-- Search -->
-               <!-- <div class="hidden md:flex items-center border rounded-full px-3 py-1">
-            <input type="text" placeholder="Search..." class="outline-none text-sm px-2">
-          </div> -->
-
-               <div class="relative inline-block">
-                  <!-- Button -->
-                     <button onclick="document.getElementById('menu').classList.toggle('hidden')"
-                     class="flex items-center gap-2 rounded-full outline-1 outline-[#C9C9C9] px-4 py-2 text-black font-semibold hover:bg-[#FD8799]  w-50 h-9">
-                     <span>Innaz communique </span>
-                     <i data-lucide="chevron-down" class="w-4 h-4"></i>
-                  </button>
-
-                  <!-- Dropdown Menu -->
-                  <div id="menu" class="hidden absolute mt-2 w-48 rounded-xl bg-white shadow-lg">
-                     <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-[#FFC0CB] rounded-lg">Account Settings</a>
-                     <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-[#FFC0CB] rounded-lg">Support</a>
-                     <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-[#FFC0CB] rounded-lg">License</a>
-                     <!-- <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-pink-100 rounded-lg">Sign out</a> -->
-                  </div>
-               </div>
-
-
-
-
-               <!-- Dropdown Content
-  <ul class="ml-10 mt-2 hidden space-y-1 text-sm dropdown-content">
-    <li class="p-2 rounded bg-white text-gray-700">All Tasks</li>
-    <li class="p-2 rounded bg-white text-gray-700">Pending Tasks</li>
-    <li class="p-2 rounded bg-white text-gray-700">Completed Tasks</li>
-  </ul>
-</li> -->
-
-
-               <!-- Bell -->
-               <button class="relative">
-                  🔔
-                  <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs px-1 rounded-full">3</span>
-               </button>
-
-               <!-- Profile -->
-               <img src="https://i.pravatar.cc/40" alt="user" class="w-10 h-10 rounded-full">
+            <div id="menu" class="hidden absolute mt-2 w-48 rounded-xl bg-white shadow-lg z-50">
+              <a href="#" class="block px-4 py-2 hover:bg-[#FFC0CB] rounded-lg">Account Settings</a>
+              <a href="#" class="block px-4 py-2 hover:bg-[#FFC0CB] rounded-lg">Support</a>
+              <a href="#" class="block px-4 py-2 hover:bg-[#FFC0CB] rounded-lg">License</a>
             </div>
-         </div>
+          </div>
 
-         <!-- Row 2: Navigation -->
-         <!-- <div class="flex items-center justify-center gap-3 px-4 py-3 px-3 text-sm text-gray-600"> -->
-            <!-- <div class="flex items-center justify-center gap-6 px-4 py-3 text-sm text-gray-600"></div>
-            <a href="#" class="font-semibold text-[#FD8795] border-b-2 border-pink-500 ">SUMMARY SHEET</a>
-            <a href="#" class="hover:text-[#FD8795] font-medium">EVENT FLOW</a>
-            <a href="#" class="hover:text-[#FD8795] font-medium">MASTER BUDGET SHEET</a>
-            <a href="#" class="hover:text-[#FD8795] font-medium">VENDOR SELECTION</a>
-            <a href="#" class="hover:text-[#FD8795] font-medium">TASK MANAGEMENT</a>
-            <a href="#" class="hover:text-[#FD8795] font-medium">CALL SUMMARY</a>
-            <a href="#" class="hover:text-[#FD8795] ">INSPIRATIONS</a>
-            <a href="#" class="hover:text-[#FD8795] ">CONTRACT MANAGEMENT</a>
-         </div>
-      </header>
-   </div> -->
-  <!-- Row 2: Navigation -->
-<div class="flex items-center justify-center gap-3 px-3 py-3 text-sm text-gray-600">
-   <a href="#" class="flex items-center font-semibold text-[#FD8795] border-b-2 border-pink-500">SUMMARY SHEET</a>
-   <a href="#" class="flex items-center hover:text-[#FD8795] font-medium ">EVENT FLOW</a>
-   <a href="#" class="flex items-center hover:text-[#FD8795] font-medium">MASTER BUDGET SHEET</a>
-   <a href="#" class="flex items-center hover:text-[#FD8795] font-medium">VENDOR SELECTION</a>
-   <a href="#" class="flex items-center hover:text-[#FD8795] font-medium">TASK MANAGEMENT</a>
-   <a href="#" class="flex items-center hover:text-[#FD8795] font-medium">CALL SUMMARY</a>
-   <a href="#" class="flex items-center hover:text-[#FD8795] font-medium">INSPIRATIONS</a>
-   <a href="#" class="flex items-center hover:text-[#FD8795] font-medium">CONTRACT MANAGEMENT</a>
-</div>
- 
-<!-- Row 2: Navigation -->
-<!-- Row 2: Navigation -->
+          <!-- Bell -->
+          <button class="relative">🔔<span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs px-1 rounded-full">3</span></button>
 
+          <!-- Profile -->
+          <img src="https://i.pravatar.cc/40" alt="user" class="w-10 h-10 rounded-full">
+        </div>
+      </div>
 
+      <!-- Navigation Links -->
+      <nav class="flex flex-wrap justify-center gap-3 px-3 py-3 text-sm text-gray-600">
+        <a href="#" class="font-semibold text-[#FD8795] border-b-2 border-pink-500">SUMMARY SHEET</a>
+        <a href="#" class="hover:text-[#FD8795] font-medium">EVENT FLOW</a>
+        <a href="#" class="hover:text-[#FD8795] font-medium">MASTER BUDGET SHEET</a>
+        <a href="#" class="hover:text-[#FD8795] font-medium">VENDOR SELECTION</a>
+        <a href="#" class="hover:text-[#FD8795] font-medium">TASK MANAGEMENT</a>
+        <a href="#" class="hover:text-[#FD8795] font-medium">CALL SUMMARY</a>
+        <a href="#" class="hover:text-[#FD8795] font-medium">INSPIRATIONS</a>
+        <a href="#" class="hover:text-[#FD8795] font-medium">CONTRACT MANAGEMENT</a>
+      </nav>
+    </header>
 
+    <!-- Content Area -->
+    <main class="flex-1 p-4">
+      <h1 class="text-3xl md:text-4xl font-bold text-gray-700">Welcome to Dashboard</h1>
+      <p class="mt-4 text-gray-600 text-sm md:text-base">This dashboard adjusts perfectly for small, medium, and large screens.</p>
+    </main>
 
-   <!-- JS for Dropdowns -->
-   <script>
-      lucide.createIcons();
+  </div>
 
-      document.querySelectorAll('.dropdown-btn').forEach(btn => {
-         btn.addEventListener('click', () => {
-            const dropdown = btn.nextElementSibling;
-            dropdown.classList.toggle('hidden');
-         });
+  <!-- JS -->
+  <script>
+    lucide.createIcons();
+
+    // Dropdown buttons
+    document.querySelectorAll('.dropdown-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dropdown = btn.nextElementSibling;
+        dropdown.classList.toggle('hidden');
       });
+    });
 
-   </script>
-   <!-- Lucide Script -->
-   <script src="https://unpkg.com/lucide@latest"></script>
-   <script>
-      lucide.createIcons();
-   </script>
+    // Mobile sidebar toggle
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.querySelector('aside').classList.toggle('hidden');
+    });
+  </script>
+
 </body>
-
 </html>
