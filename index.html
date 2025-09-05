@@ -1,117 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Responsive Tailwind Dashboard</title>
-  <link href="./output.css" rel="stylesheet">
+  <title>Wedding Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
+
 <body class="flex min-h-screen bg-gray-50">
-
   <!-- Sidebar -->
-  <aside class="bg-[#FD8799] text-white w-64 flex-shrink-0 hidden md:flex flex-col p-5 min-h-screen">
-    <img src="images/WedWise Logo_page-0004 1_layerstyle.png" class="mb-12 mx-auto">
-    <ul class="space-y-3 text-base font-medium">
-
-      <li class="flex items-center gap-3 p-2 rounded-full hover:bg-[#F0596F] cursor-pointer">
-        <img src="images/layout-dashboard (1).png" alt=""> Dashboard
+  <aside class="w-[260px] bg-[#FD8799] p-5 min-h-screen flex-shrink-0">
+    <img src="images/WedWise Logo_page-0004 1_layerstyle.png" alt="WedWise Logo" class="mb-12">
+    <ul class="space-y-3 text-white font-medium text-base">
+      <li class="flex items-center gap-5 p-2 hover:bg-[#F0596F] rounded-full cursor-pointer w-[220px] h-8">
+        <img src="images/layout-dashboard (1).png" alt="Dashboard Icon"> Dashboard
       </li>
 
-      <!-- Dropdown -->
+      <!-- Live Wedding Dropdown -->
       <li>
-        <button class="w-full flex items-center justify-between p-2 bg-white text-[#FD8799] font-medium rounded-full hover:bg-[#F0596F] dropdown-btn">
-          <span class="flex items-center gap-3"><img src="images/monitor (1).png" alt=""> Live Wedding</span>
-          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+        <button
+          class="flex items-center justify-between p-2 text-[#FD8799] hover:rounded-full cursor-pointer text-base dropdown-btn bg-white rounded-full w-[220px] h-8">
+          <span class="flex items-center gap-5 text-[#FD8799] font-medium">
+            <img src="images/monitor (1).png" alt="Live Wedding Icon"> Live Wedding
+          </span>
+          <i data-lucide="chevron-down" class="w-5 h-5"></i>
         </button>
-        <ul class="ml-5 mt-2 hidden space-y-1 text-sm font-medium">
+        <ul class="ml-10 mt-2 hidden space-y-1 text-sm dropdown-content text-white font-medium">
           <li class="p-2 rounded hover:bg-[#F0596F] cursor-pointer">Wedding Overview</li>
           <li class="p-2 rounded hover:bg-[#F0596F] cursor-pointer">Guest List</li>
           <li class="p-2 rounded hover:bg-[#F0596F] cursor-pointer">Budget Planner</li>
         </ul>
       </li>
 
-      <li class="flex items-center gap-3 p-2 rounded-full hover:bg-[#F0596F] cursor-pointer">
-        <img src="images/calendar-days (1).png" alt=""> Calendars
+      <li class="flex items-center justify-between p-2 hover:bg-[#F0596F] cursor-pointer text-base w-[220px] h-8 rounded-full">
+        <span class="flex items-center gap-5 text-white font-medium">
+          <img src="images/circle-check (1).png" alt="Advance Options Icon">
+          <span>Advance Options</span>
+        </span>
+        <i data-lucide="toggle-left" class="w-6 h-6 text-white font-medium"></i>
+      </li>
+
+      <li class="flex items-center gap-5 p-2 hover:bg-[#F0596F] cursor-pointer text-white font-medium w-[220px] h-8 rounded-full">
+        <img src="images/calendar-days (1).png" alt="Calendar Icon"> Calendars
+      </li>
+
+      <!-- Task Management Dropdown -->
+      <li>
+        <button class="flex items-center justify-between p-2 hover:bg-[#F0596F] cursor-pointer text-white dropdown-btn w-[220px] h-8 rounded-full">
+          <span class="flex items-center gap-5 text-white font-medium">
+            <img src="images/file-check (1).png" alt="Task Management Icon"> Task Management
+          </span>
+          <i data-lucide="chevron-down" class="w-5 h-5"></i>
+        </button>
+        <ul class="ml-10 mt-1 hidden space-y-1 text-sm dropdown-content text-white font-medium">
+          <li class="p-2 rounded hover:bg-[#F0596F] cursor-pointer">All Tasks</li>
+          <li class="p-2 rounded hover:bg-[#F0596F] cursor-pointer">Pending Tasks</li>
+          <li class="p-2 rounded hover:bg-[#F0596F] cursor-pointer">Completed Tasks</li>
+        </ul>
+      </li>
+
+      <li class="flex items-center gap-5 p-2 hover:bg-[#F0596F] cursor-pointer text-white font-medium w-[220px] h-8 rounded-full">
+        <img src="images/hand-heart (1).png" alt="Complete Weddings Icon"> Complete Weddings
+      </li>
+
+      <li class="flex items-center gap-5 p-2 hover:bg-[#F0596F] cursor-pointer text-white font-medium w-[220px] h-8 rounded-full">
+        <img src="images/user (1).png" alt="Vendor Management Icon"> Vendor Management
+      </li>
+
+      <!-- User Management Dropdown -->
+      <li>
+        <button class="flex items-center justify-between p-2 hover:bg-[#F0596F] cursor-pointer text-white dropdown-btn w-[220px] h-8 rounded-full">
+          <span class="flex items-center gap-5 text-white font-medium">
+            <img src="images/user-round-search.png" alt="User Management Icon"> User Management
+          </span>
+          <i data-lucide="chevron-down" class="w-5 h-5"></i>
+        </button>
+        <ul class="ml-10 mt-1 hidden space-y-1 text-sm dropdown-content text-white font-medium r">
+          <li class="p-2 rounded hover:bg-[#F0596F] cursor-pointer">All Users</li>
+          <li class="p-2 rounded hover:bg-[#F0596F] cursor-pointer">Add New User</li>
+          <li class="p-2 rounded hover:bg-[#F0596F] cursor-pointer">Roles & Permissions</li>
+        </ul>
+      </li>
+
+      <li class="flex items-center gap-5 p-2 hover:bg-[#F0596F] cursor-pointer text-white font-medium w-[220px] h-8 rounded-full">
+        <img src="images/mail.png" alt="Inbox Icon"> Inbox
+      </li>
+      <li class="flex items-center gap-5 p-2 hover:bg-[#F0596F] cursor-pointer text-white font-medium w-[220px] h-8 rounded-full">
+        <img src="images/circle-question-mark (1).png" alt="Help Icon"> Help
       </li>
     </ul>
   </aside>
 
   <!-- Main Content -->
-  <div class="flex-1 flex flex-col">
-
-    <!-- Mobile Navbar -->
-    <header class="w-full bg-white shadow flex md:hidden items-center justify-between px-4 py-3">
-      <button id="hamburger" class="text-2xl">☰</button>
-      <img src="https://i.pravatar.cc/40" alt="user" class="w-10 h-10 rounded-full">
-    </header>
-
-    <!-- Desktop Navbar -->
-    <header class="w-full bg-white shadow hidden md:flex flex-col">
+  <div class="flex-1 flex flex-col overflow-x-auto">
+    <!-- Navbar -->
+    <header class="bg-white shadow">
       <div class="flex items-center justify-between px-4 py-3">
-        <div class="text-2xl font-bold">Dashboard</div>
-
+        <button class="text-2xl">☰</button>
         <div class="flex items-center gap-4">
-          <!-- Dropdown -->
           <div class="relative inline-block">
-            <button onclick="document.getElementById('menu').classList.toggle('hidden')"
-                    class="flex items-center gap-2 rounded-full px-4 py-2 font-semibold hover:bg-[#FD8799]">
+            <button
+              class="flex items-center gap-2 rounded-full outline outline-1 outline-black px-4 py-2 text-black font-semibold hover:bg-[#FD8799] whitespace-nowrap">
               <span>Innaz communique</span>
               <i data-lucide="chevron-down" class="w-4 h-4"></i>
             </button>
-            <div id="menu" class="hidden absolute mt-2 w-48 rounded-xl bg-white shadow-lg z-50">
-              <a href="#" class="block px-4 py-2 hover:bg-[#FFC0CB] rounded-lg">Account Settings</a>
-              <a href="#" class="block px-4 py-2 hover:bg-[#FFC0CB] rounded-lg">Support</a>
-              <a href="#" class="block px-4 py-2 hover:bg-[#FFC0CB] rounded-lg">License</a>
+            <div class="hidden absolute mt-2 w-48 rounded-xl bg-white shadow-lg">
+              <a href="#" class="block px-4 py-2 text-black hover:bg-[#FFC0CB] rounded-lg">Account Settings</a>
+              <a href="#" class="block px-4 py-2 text-black hover:bg-[#FFC0CB] rounded-lg">Support</a>
+              <a href="#" class="block px-4 py-2 text-black hover:bg-[#FFC0CB] rounded-lg">License</a>
             </div>
           </div>
-
-          <!-- Bell -->
-          <button class="relative">🔔<span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs px-1 rounded-full">3</span></button>
-
-          <!-- Profile -->
-          <img src="https://i.pravatar.cc/40" alt="user" class="w-10 h-10 rounded-full">
+          <img src="images/icons8-bell-30.png" alt="Bell" class="w-10 h-10 rounded-full p-2 bg-pink-100 border border-pink-100">
+          <img src="https://i.pravatar.cc/40" alt="Profile" class="w-10 h-10 rounded-full">
         </div>
       </div>
 
-      <!-- Navigation Links -->
-      <nav class="flex flex-wrap justify-center gap-3 px-3 py-3 text-sm text-gray-600">
-        <a href="#" class="font-semibold text-[#FD8795] border-b-2 border-pink-500">SUMMARY SHEET</a>
-        <a href="#" class="hover:text-[#FD8795] font-medium">EVENT FLOW</a>
-        <a href="#" class="hover:text-[#FD8795] font-medium">MASTER BUDGET SHEET</a>
-        <a href="#" class="hover:text-[#FD8795] font-medium">VENDOR SELECTION</a>
-        <a href="#" class="hover:text-[#FD8795] font-medium">TASK MANAGEMENT</a>
-        <a href="#" class="hover:text-[#FD8795] font-medium">CALL SUMMARY</a>
-        <a href="#" class="hover:text-[#FD8795] font-medium">INSPIRATIONS</a>
-        <a href="#" class="hover:text-[#FD8795] font-medium">CONTRACT MANAGEMENT</a>
-      </nav>
+      <!-- Navigation row -->
+      <div class="relative px-4 py-4 overflow-x-auto whitespace-nowrap">
+        <div class="flex gap-3 text-sm text-gray-600">
+          <a href="#" class="font-semibold text-[#FD8795] border-b-2 border-pink-500 pb-1">SUMMARY SHEET</a>
+          <a href="#" class="hover:text-[#FD8795] font-medium pb-1">EVENT FLOW</a>
+          <a href="#" class="hover:text-[#FD8795] font-medium pb-1">MASTER BUDGET SHEET</a>
+          <a href="#" class="hover:text-[#FD8795] font-medium pb-1">VENDOR SELECTION</a>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-[4px] bg-[#ffe4e1] rounded-full"></div>
+      </div>
     </header>
 
-    <!-- Content Area -->
-    <main class="flex-1 p-4">
-      <h1 class="text-3xl md:text-4xl font-bold text-gray-700">Welcome to Dashboard</h1>
-      <p class="mt-4 text-gray-600 text-sm md:text-base">This dashboard adjusts perfectly for small, medium, and large screens.</p>
-    </main>
+    <!-- Clone Wedding Dropdown -->
+    <div class="px-6 md:px-16 py-4 flex justify-end">
+      <div class="relative inline-block text-left">
+        <button id="dropdownBtn"
+          class="inline-flex w-44 justify-between gap-x-1.5 bg-white px-7 py-2 text-sm font-semibold text-black rounded-full hover:bg-[#FD8799] outline outline-1 outline-black">
+          Clone Wedding
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" class="-mr-1 h-5 w-5 text-black">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" />
+          </svg>
+        </button>
+        <ul id="dropdownMenu" class="hidden absolute right-0 mt-2 w-44 bg-white rounded-lg shadow-lg">
+          <li class="px-4 py-2 hover:bg-[#FFC0CB] cursor-pointer">Option 1</li>
+          <li class="px-4 py-2 hover:bg-[#FFC0CB] cursor-pointer">Option 2</li>
+          <li class="px-4 py-2 hover:bg-[#FFC0CB] cursor-pointer">Option 3</li>
+        </ul>
+      </div>
+    </div>
 
+    <!-- Hero Section -->
+    <main class="flex-1 px-6 md:px-16 py-8 space-y-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="md:w-1/3 text-left">
+          <h1 class="text-3xl md:text-4xl font-bold text-pink-400 mb-4">Plan Your Perfect Wedding</h1>
+          <p class="text-gray-700 text-sm md:text-base">Manage guests, vendors, budgets, and tasks seamlessly from one dashboard.</p>
+        </div>
+        <div class="md:w-1/3 bg-white rounded-xl shadow-lg p-6 text-center">
+          <h2 class="text-xl font-semibold text-pink-400 mb-2">Guest Management</h2>
+          <p class="text-gray-600 text-sm">Easily manage your guest list, RSVPs, and seating arrangements.</p>
+        </div>
+        <div class="md:w-1/3 bg-white rounded-xl shadow-lg p-6 text-center">
+          <h2 class="text-xl font-semibold text-pink-400 mb-2">Budget Planner</h2>
+          <p class="text-gray-600 text-sm">Keep track of your wedding budget and expenses without stress.</p>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <h2 class="text-2xl font-bold text-pink-400">Wedding Stats</h2>
+        <div class="w-full flex justify-center">
+          <img src="images/graph.png" alt="Graph" class="w-full max-w-4xl rounded-lg shadow-md">
+        </div>
+      </div>
+    </main>
   </div>
 
-  <!-- JS -->
   <script>
-    lucide.createIcons();
+document.addEventListener('DOMContentLoaded', () => {
+  lucide.createIcons(); // Lucide icons initialize
 
-    // Dropdown buttons
-    document.querySelectorAll('.dropdown-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const dropdown = btn.nextElementSibling;
-        dropdown.classList.toggle('hidden');
+  const dropdownBtn = document.querySelector('.relative.inline-block > button');
+  const dropdownMenu = dropdownBtn.nextElementSibling;
+
+  // Toggle dropdown on button click
+  dropdownBtn.addEventListener('click', (e) => {
+    e.stopPropagation(); // Prevent click from bubbling to window
+    dropdownMenu.classList.toggle('hidden');
+  });
+
+  // Close dropdown when clicking outside
+  window.addEventListener('click', () => {
+    dropdownMenu.classList.add('hidden');
+  });
+});
+</script>
+
+
+  <!-- JS for dropdowns -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      // Clone Wedding Dropdown
+      const dropdownBtn = document.getElementById('dropdownBtn');
+      const dropdownMenu = document.getElementById('dropdownMenu');
+      dropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdownMenu.classList.toggle('hidden');
+      });
+      window.addEventListener('click', () => {
+        dropdownMenu.classList.add('hidden');
+      });
+
+      // Sidebar dropdowns
+      document.querySelectorAll('.dropdown-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const dropdown = btn.nextElementSibling;
+          dropdown.classList.toggle('hidden');
+        });
+      });
+
+      // Close sidebar dropdowns on outside click
+      window.addEventListener('click', () => {
+        document.querySelectorAll('.dropdown-content').forEach(menu => menu.classList.add('hidden'));
       });
     });
-
-    // Mobile sidebar toggle
-    document.getElementById('hamburger').addEventListener('click', () => {
-      document.querySelector('aside').classList.toggle('hidden');
-    });
   </script>
-
 </body>
+
 </html>
