@@ -784,7 +784,7 @@
     border-color: #FD8799;
   }
   .border-\[bg-\[\#F0596F\]\] {
-    border-color: bg-[#F0596F];
+    border-color: #F0596F;
   }
   .border-gray-100 {
     border-color: var(--color-gray-100);
@@ -1339,7 +1339,7 @@
   .hover\:text-\[text-\[\#FD8795\]\] {
     &:hover {
       @media (hover: hover) {
-        color: text-[#FD8795]
+        color: text-[#FD8795];
       }
     }
   }
@@ -1765,7 +1765,7 @@
       }
     }
   }
-}
+
 @property --tw-translate-x {
   syntax: "*";
   inherits: false;
